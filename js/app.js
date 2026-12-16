@@ -34,7 +34,8 @@
     ticketId: 1,
     mobileSidebarOpen: false,
     query: "",
-    modalTermId: null
+    modalTermId: null,
+    modalDiagramKey: null
   };
 
   function pad2(n) {
@@ -55,15 +56,21 @@
     return "Конспект";
   }
 
-  function renderTopBar() {
-    const q = state.query;
-    const hits = q.trim() && Search ? Search.searchIndex(searchIndex, q) : [];
+  function renderSearchActionHtml(q) {
+    return q
+      ? `<button class="clear-inline-btn" id="clear-search-top" type="button" title="Очистить" aria-label="Очистить поиск">${ICONS.close}</button>`
+      : `<span class="kbd-hint">/</span>`;
+  }
 
-    const resultsHtml = q.trim() ? `
+  function renderSearchResultsHtml(q) {
+    if (!q.trim()) return "";
+    const hits = Search ? Search.searchIndex(searchIndex, q) : [];
+
+    return `
       <div class="search-results-panel">
         <div class="search-results-head">
           <span>Найдено: ${hits.length}</span>
-          <button class="chip-btn" id="clear-search-btn">Сбросить</button>
+          <button class="chip-btn" id="clear-search-btn" type="button">Сбросить</button>
         </div>
         ${hits.length ? hits.slice(0, 24).map(h => {
           const isTicket = h.type === "ticket";
@@ -87,40 +94,39 @@
           `;
         }).join("") : `<div class="search-empty">По запросу «${esc(q)}» совпадений нет. Попробуйте другое слово или сокращение (ВЭ, УТБ, КПД).</div>`}
       </div>
-    ` : "";
+    `;
+  }
+
+  function renderTopBar() {
+    const q = state.query;
 
     return `
       <header class="topbar-wrap">
         <div class="topbar">
-          <div class="brand-group">
-            <div class="brand-mark">ФИЗИКА · 8 КЛАСС</div>
-            <nav class="nav-tabs" aria-label="Разделы">
-              <button class="tab-btn ${state.view === "tickets" ? "active" : ""}" data-view="tickets">
-                <span>Билеты</span>
-                <span class="tab-count tabular">${TICKETS.length}</span>
-              </button>
-              <button class="tab-btn ${state.view === "dopusk" ? "active" : ""}" data-view="dopusk">
-                <span>Допуск</span>
-                <span class="tab-count tabular">${TERMS.length}</span>
-              </button>
-            </nav>
+          <div class="brand-mark">ФИЗИКА · 8 КЛАСС</div>
+          <nav class="nav-tabs" aria-label="Разделы">
+            <button class="tab-btn ${state.view === "tickets" ? "active" : ""}" data-view="tickets">
+              <span>Билеты</span>
+              <span class="tab-count tabular">${TICKETS.length}</span>
+            </button>
+            <button class="tab-btn ${state.view === "dopusk" ? "active" : ""}" data-view="dopusk">
+              <span>Допуск</span>
+              <span class="tab-count tabular">${TERMS.length}</span>
+            </button>
+          </nav>
+
+          <div class="search-input-box">
+            ${ICONS.search}
+            <input id="global-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" value="${esc(q)}" placeholder="Поиск по билетам и терминам..." aria-label="Поиск по билетам и терминам" />
+            <span id="search-action-slot">${renderSearchActionHtml(q)}</span>
           </div>
 
-          <div class="topbar-right">
-            <div class="search-input-box">
-              ${ICONS.search}
-              <input id="global-search" type="text" value="${esc(q)}" placeholder="Поиск по билетам и терминам..." aria-label="Поиск по билетам и терминам" />
-              ${q
-                ? `<button class="clear-inline-btn" id="clear-search-top" title="Очистить">${ICONS.close}</button>`
-                : `<span class="kbd-hint">/</span>`}
-            </div>
-            <button class="btn" id="theme-toggle-btn" title="Переключить светлую и тёмную тему">
-              ${currentTheme === "dark" ? ICONS.sun : ICONS.moon}
-              <span>${currentTheme === "dark" ? "Светлая" : "Тёмная"}</span>
-            </button>
-          </div>
+          <button class="btn" id="theme-toggle-btn" title="Переключить светлую и тёмную тему" aria-label="${currentTheme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"}">
+            ${currentTheme === "dark" ? ICONS.sun : ICONS.moon}
+            <span class="theme-label">${currentTheme === "dark" ? "Светлая" : "Тёмная"}</span>
+          </button>
         </div>
-        ${resultsHtml}
+        <div id="search-results-slot">${renderSearchResultsHtml(q)}</div>
       </header>
     `;
   }
@@ -178,7 +184,8 @@
           <div class="card-header-bar">
             <h3 class="card-title">${esc(d.title)}</h3>
           </div>
-          <div class="diagram-frame">${d.svg}</div>
+          <div class="diagram-frame" data-open-diagram="${dKey}" role="button" tabindex="0" aria-label="Увеличить схему: ${esc(d.title)}">${d.svg}</div>
+          <div class="diagram-zoom-hint">Нажмите на схему, чтобы увеличить</div>
           <p class="diagram-caption">${esc(d.caption)}</p>
         </section>
       `;
@@ -217,7 +224,7 @@
 
             <div class="poster-title-card">
               <div>
-                <h1 class="display-font" style="margin:0 0 10px 0;font-size:24px;line-height:1.15;font-weight:600">${esc(activeTicket.shortTitle)}</h1>
+                <h1 class="poster-heading">${esc(activeTicket.shortTitle)}</h1>
                 <p class="official-prompt">${esc(activeTicket.officialPrompt)}</p>
               </div>
 
@@ -237,6 +244,11 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">${relatedChips}</div>
           </section>
+
+          <div class="nav-actions ticket-bottom-nav">
+            <button class="btn" data-select-ticket="${prevId}">${ICONS.left} <span>Билет ${pad2(prevId)}</span></button>
+            <button class="btn" data-select-ticket="${nextId}"><span>Билет ${pad2(nextId)}</span> ${ICONS.right}</button>
+          </div>
         </div>
       </div>
     `;
@@ -285,6 +297,27 @@
   }
 
   function renderModal() {
+    if (state.modalDiagramKey) {
+      const d = DIAGRAMS[state.modalDiagramKey];
+      if (!d) return "";
+      return `
+        <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal-window">
+            <div class="modal-header">
+              <div style="min-width:0">
+                <h3 class="display-font" style="margin:0;font-size:17px;line-height:1.25">${esc(d.title)}</h3>
+              </div>
+              <button class="btn" id="modal-close-btn" aria-label="Закрыть">${ICONS.close} <span class="desktop-only">Esc</span></button>
+            </div>
+            <div class="modal-body">
+              <div class="diagram-modal-frame">${d.svg}</div>
+              <p class="diagram-caption">${esc(d.caption)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     if (!state.modalTermId) return "";
     const term = TERMS.find(t => t.id === state.modalTermId);
     if (!term) return "";
@@ -304,7 +337,7 @@
               <span class="term-num tabular">Допуск ${pad2(term.id)}</span>
               <span class="term-source mono">${sourceText(term.source)}</span>
             </div>
-            <button class="btn" id="modal-close-btn" style="height:32px;padding:0 10px">${ICONS.close} <span>Esc</span></button>
+            <button class="btn" id="modal-close-btn" aria-label="Закрыть">${ICONS.close} <span class="desktop-only">Esc</span></button>
           </div>
           <div class="modal-body">
             <h3 class="display-font" style="margin:0 0 10px 0;font-size:20px">${esc(term.title)}</h3>
@@ -334,6 +367,8 @@
       ${renderModal()}
     `;
 
+    document.body.style.overflow = (state.modalTermId || state.modalDiagramKey) ? "hidden" : "";
+
     bindEvents();
 
     if (isSearchFocused) {
@@ -343,6 +378,48 @@
         if (selStart !== null) inp.setSelectionRange(selStart, selStart);
       }
     }
+  }
+
+  function clearSearchQuery() {
+    state.query = "";
+    const inp = document.getElementById("global-search");
+    if (inp) inp.value = "";
+    updateSearchUI();
+  }
+
+  function bindSearchResultEvents() {
+    const clearTop = document.getElementById("clear-search-top");
+    if (clearTop) clearTop.addEventListener("click", clearSearchQuery);
+    const clearBtn = document.getElementById("clear-search-btn");
+    if (clearBtn) clearBtn.addEventListener("click", clearSearchQuery);
+
+    document.querySelectorAll("[data-hit-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-hit-type");
+        const id = Number(btn.getAttribute("data-hit-id"));
+        if (type === "ticket") {
+          state.view = "tickets";
+          state.ticketId = id;
+          state.query = "";
+          state.modalTermId = null;
+          state.modalDiagramKey = null;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          state.modalDiagramKey = null;
+          state.modalTermId = id;
+          render();
+        }
+      });
+    });
+  }
+
+  function updateSearchUI() {
+    const actionSlot = document.getElementById("search-action-slot");
+    if (actionSlot) actionSlot.innerHTML = renderSearchActionHtml(state.query);
+    const resultsSlot = document.getElementById("search-results-slot");
+    if (resultsSlot) resultsSlot.innerHTML = renderSearchResultsHtml(state.query);
+    bindSearchResultEvents();
   }
 
   function bindEvents() {
@@ -365,31 +442,11 @@
     if (searchInp) {
       searchInp.addEventListener("input", e => {
         state.query = e.target.value;
-        render();
+        updateSearchUI();
       });
     }
 
-    const clearTop = document.getElementById("clear-search-top");
-    if (clearTop) clearTop.addEventListener("click", () => { state.query = ""; render(); });
-    const clearBtn = document.getElementById("clear-search-btn");
-    if (clearBtn) clearBtn.addEventListener("click", () => { state.query = ""; render(); });
-
-    document.querySelectorAll("[data-hit-type]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const type = btn.getAttribute("data-hit-type");
-        const id = Number(btn.getAttribute("data-hit-id"));
-        if (type === "ticket") {
-          state.view = "tickets";
-          state.ticketId = id;
-          state.query = "";
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          state.modalTermId = id;
-          render();
-        }
-      });
-    });
+    bindSearchResultEvents();
 
     document.querySelectorAll("[data-select-ticket]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -410,8 +467,24 @@
 
     document.querySelectorAll("[data-open-term]").forEach(btn => {
       btn.addEventListener("click", () => {
+        state.modalDiagramKey = null;
         state.modalTermId = Number(btn.getAttribute("data-open-term"));
         render();
+      });
+    });
+
+    document.querySelectorAll("[data-open-diagram]").forEach(el => {
+      const openDiagram = () => {
+        state.modalTermId = null;
+        state.modalDiagramKey = el.getAttribute("data-open-diagram");
+        render();
+      };
+      el.addEventListener("click", openDiagram);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDiagram();
+        }
       });
     });
 
@@ -424,12 +497,17 @@
       });
     });
 
+    const closeModal = () => {
+      state.modalTermId = null;
+      state.modalDiagramKey = null;
+      render();
+    };
     const closeModalBtn = document.getElementById("modal-close-btn");
-    if (closeModalBtn) closeModalBtn.addEventListener("click", () => { state.modalTermId = null; render(); });
+    if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
     const backdrop = document.getElementById("modal-backdrop");
     if (backdrop) {
       backdrop.addEventListener("click", e => {
-        if (e.target.id === "modal-backdrop") { state.modalTermId = null; render(); }
+        if (e.target.id === "modal-backdrop") closeModal();
       });
     }
   }
@@ -437,10 +515,18 @@
   document.addEventListener("keydown", e => {
     const inInput = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
     if (e.key === "Escape") {
-      if (state.modalTermId) { state.modalTermId = null; render(); return; }
-      if (state.query) { state.query = ""; render(); return; }
+      if (state.modalTermId || state.modalDiagramKey) {
+        state.modalTermId = null;
+        state.modalDiagramKey = null;
+        render();
+        return;
+      }
+      if (state.query) {
+        clearSearchQuery();
+        return;
+      }
     }
-    if (e.key === "/" && !inInput && !state.modalTermId) {
+    if (e.key === "/" && !inInput && !state.modalTermId && !state.modalDiagramKey) {
       e.preventDefault();
       const inp = document.getElementById("global-search");
       if (inp) inp.focus();
