@@ -34,6 +34,20 @@ window.TICKETS_CURRENT = [
       }
     ],
     diagrams: ["electric-circuit"],
+    tasks: [
+      {
+        title: "Сила тока и число электронов",
+        promptHtml: "<p>За время t = 2 мин через поперечное сечение проводника прошёл заряд q = 36 Кл. Найдите силу тока в проводнике и число электронов, проходящих через сечение за 1 с (e = 1,6·10<sup>−19</sup> Кл).</p>",
+        solutionHtml: "<p><strong>Дано:</strong> t = 2 мин = 120 с, q = 36 Кл, e = 1,6·10<sup>−19</sup> Кл.</p><p>1) Сила тока: I = <span class='frac'><span class='num'>q</span><span class='den'>t</span></span> = <span class='frac'><span class='num'>36</span><span class='den'>120</span></span> = 0,3 А.</p><p>2) За 1 с проходит заряд q<sub>1</sub> = I·t<sub>1</sub> = 0,3·1 = 0,3 Кл ⇒ N = <span class='frac'><span class='num'>0,3</span><span class='den'>1,6 · 10<sup>−19</sup></span></span> = 1,875 · 10<sup>18</sup> электронов.</p>",
+        answer: "I = 0,3 А; 1,875·10¹⁸ электронов за 1 с"
+      },
+      {
+        title: "Работа поля и разность потенциалов",
+        promptHtml: "<p>При переносе заряда q = 5 Кл по однородному участку цепи электрическое поле совершило работу A<sub>поля</sub> = 60 Дж. Найдите напряжение на участке и потенциал φ<sub>2</sub> на его конце, если в начале участка φ<sub>1</sub> = 20 В.</p>",
+        solutionHtml: "<p><strong>Дано:</strong> q = 5 Кл, A<sub>поля</sub> = 60 Дж, φ<sub>1</sub> = 20 В.</p><p>1) U = <span class='frac'><span class='num'>A<sub>поля</sub></span><span class='den'>q</span></span> = <span class='frac'><span class='num'>60</span><span class='den'>5</span></span> = 12 В.</p><p>2) Для однородного участка U = φ<sub>1</sub> − φ<sub>2</sub> ⇒ φ<sub>2</sub> = φ<sub>1</sub> − U = 20 − 12 = 8 В.</p>",
+        answer: "U = 12 В; φ₂ = 8 В"
+      }
+    ],
     relatedTerms: [41, 43, 44, 45, 46, 47, 48],
     aliases: ["электрический ток", "сила тока", "напряжение", "цепь", "амперметр"]
   },
@@ -65,6 +79,20 @@ window.TICKETS_CURRENT = [
       }
     ],
     diagrams: ["ohm-vah"],
+    tasks: [
+      {
+        title: "Сопротивление проволоки и закон Ома",
+        promptHtml: "<p>Нихромовая проволока длиной l = 10 м и площадью поперечного сечения S = 0,5 мм<sup>2</sup> (ρ = 1,1 Ом·мм<sup>2</sup>/м) подключена к напряжению U = 44 В. Найдите сопротивление проволоки и силу тока в ней.</p>",
+        solutionHtml: "<p><strong>Дано:</strong> l = 10 м, S = 0,5 мм<sup>2</sup>, ρ = 1,1 Ом·мм<sup>2</sup>/м, U = 44 В.</p><p>1) R = ρ · <span class='frac'><span class='num'>l</span><span class='den'>S</span></span> = 1,1 · <span class='frac'><span class='num'>10</span><span class='den'>0,5</span></span> = 22 Ом.</p><p>2) По закону Ома: I = <span class='frac'><span class='num'>U</span><span class='den'>R</span></span> = <span class='frac'><span class='num'>44</span><span class='den'>22</span></span> = 2 А.</p>",
+        answer: "R = 22 Ом; I = 2 А"
+      },
+      {
+        title: "Независимость сопротивления от напряжения",
+        promptHtml: "<p>При напряжении U<sub>1</sub> = 6 В через металлический резистор течёт ток I<sub>1</sub> = 0,5 А. Найдите его сопротивление. Как изменятся сопротивление и сила тока, если увеличить напряжение до U<sub>2</sub> = 18 В (при постоянной температуре)?</p>",
+        solutionHtml: "<p><strong>Дано:</strong> U<sub>1</sub> = 6 В, I<sub>1</sub> = 0,5 А, U<sub>2</sub> = 18 В.</p><p>1) R = <span class='frac'><span class='num'>U<sub>1</sub></span><span class='den'>I<sub>1</sub></span></span> = <span class='frac'><span class='num'>6</span><span class='den'>0,5</span></span> = 12 Ом.</p><p>2) Сопротивление проводника зависит только от его материала, размеров и температуры, поэтому при росте напряжения оно не изменится (останется 12 Ом). Сила тока увеличится в 3 раза: I<sub>2</sub> = <span class='frac'><span class='num'>18</span><span class='den'>12</span></span> = 1,5 А.</p>",
+        answer: "R = 12 Ом (не изменится); I₂ = 1,5 А"
+      }
+    ],
     relatedTerms: [44, 45, 49, 50, 53],
     aliases: ["закон ома", "вах", "сопротивление", "удельное сопротивление"]
   },
@@ -97,6 +125,20 @@ window.TICKETS_CURRENT = [
       }
     ],
     diagrams: ["series-circuit"],
+    tasks: [
+      {
+        title: "Расчёт последовательного участка",
+        promptHtml: "<p>Резисторы R<sub>1</sub> = 4 Ом и R<sub>2</sub> = 8 Ом соединены последовательно и подключены к напряжению U<sub>0</sub> = 24 В. Найдите общее сопротивление, силу тока и напряжения на каждом резисторе.</p>",
+        solutionHtml: "<p><strong>Дано:</strong> R<sub>1</sub> = 4 Ом, R<sub>2</sub> = 8 Ом, U<sub>0</sub> = 24 В.</p><p>1) R<sub>0</sub> = R<sub>1</sub> + R<sub>2</sub> = 4 + 8 = 12 Ом.</p><p>2) Общий ток (и ток в каждом резисторе): I<sub>0</sub> = I<sub>1</sub> = I<sub>2</sub> = <span class='frac'><span class='num'>U<sub>0</sub></span><span class='den'>R<sub>0</sub></span></span> = <span class='frac'><span class='num'>24</span><span class='den'>12</span></span> = 2 А.</p><p>3) U<sub>1</sub> = I·R<sub>1</sub> = 2 · 4 = 8 В; U<sub>2</sub> = I·R<sub>2</sub> = 2 · 8 = 16 В (проверка: 8 + 16 = 24 В).</p>",
+        answer: "R₀ = 12 Ом; I = 2 А; U₁ = 8 В; U₂ = 16 В"
+      },
+      {
+        title: "Добавочный резистор",
+        promptHtml: "<p>Лампочка рассчитана на напряжение U<sub>л</sub> = 6 В и силу тока I = 0,5 А. Какой резистор нужно подключить к ней последовательно, чтобы включить её в сеть с напряжением U<sub>0</sub> = 12 В?</p>",
+        solutionHtml: "<p><strong>Дано:</strong> U<sub>л</sub> = 6 В, I = 0,5 А, U<sub>0</sub> = 12 В.</p><p>При последовательном соединении токи одинаковы (I<sub>R</sub> = I = 0,5 А), а напряжения складываются: U<sub>0</sub> = U<sub>л</sub> + U<sub>R</sub>.</p><p>U<sub>R</sub> = 12 − 6 = 6 В ⇒ R = <span class='frac'><span class='num'>U<sub>R</sub></span><span class='den'>I</span></span> = <span class='frac'><span class='num'>6</span><span class='den'>0,5</span></span> = 12 Ом.</p>",
+        answer: "R = 12 Ом"
+      }
+    ],
     relatedTerms: [44, 45, 49, 51, 53],
     aliases: ["последовательное соединение", "вывод последовательного", "потенциалы"]
   },
@@ -129,6 +171,20 @@ window.TICKETS_CURRENT = [
       }
     ],
     diagrams: ["parallel-circuit"],
+    tasks: [
+      {
+        title: "Расчёт параллельного участка",
+        promptHtml: "<p>Резисторы R<sub>1</sub> = 6 Ом и R<sub>2</sub> = 12 Ом соединены параллельно и подключены к напряжению U<sub>0</sub> = 12 В. Найдите общее сопротивление, силу тока в каждой ветви и общий ток.</p>",
+        solutionHtml: "<p><strong>Дано:</strong> R<sub>1</sub> = 6 Ом, R<sub>2</sub> = 12 Ом, U<sub>0</sub> = 12 В.</p><p>1) R<sub>0</sub> = <span class='frac'><span class='num'>R<sub>1</sub> · R<sub>2</sub></span><span class='den'>R<sub>1</sub> + R<sub>2</sub></span></span> = <span class='frac'><span class='num'>6 · 12</span><span class='den'>6 + 12</span></span> = <span class='frac'><span class='num'>72</span><span class='den'>18</span></span> = 4 Ом.</p><p>2) Напряжение на ветвях одинаково (U<sub>1</sub> = U<sub>2</sub> = 12 В): I<sub>1</sub> = <span class='frac'><span class='num'>12</span><span class='den'>6</span></span> = 2 А; I<sub>2</sub> = <span class='frac'><span class='num'>12</span><span class='den'>12</span></span> = 1 А.</p><p>3) I<sub>0</sub> = I<sub>1</sub> + I<sub>2</sub> = 2 + 1 = 3 А (или U<sub>0</sub>/R<sub>0</sub> = 12/4 = 3 А).</p>",
+        answer: "R₀ = 4 Ом; I₁ = 2 А; I₂ = 1 А; I₀ = 3 А"
+      },
+      {
+        title: "Добавление параллельной ветви и короткое замыкание",
+        promptHtml: "<p>Три одинаковых резистора по 15 Ом соединены параллельно. Найдите общее сопротивление. Как оно изменится, если параллельно добавить четвёртый такой же резистор? А если подключить параллельно идеальную перемычку (R = 0)?</p>",
+        solutionHtml: "<p><strong>Дано:</strong> R = 15 Ом, n<sub>1</sub> = 3, n<sub>2</sub> = 4.</p><p>1) Для n одинаковых параллельных резисторов: R<sub>0</sub> = <span class='frac'><span class='num'>R</span><span class='den'>n</span></span> = <span class='frac'><span class='num'>15</span><span class='den'>3</span></span> = 5 Ом.</p><p>2) С четвёртым резистором общее сопротивление уменьшится: R<sub>0</sub>′ = <span class='frac'><span class='num'>15</span><span class='den'>4</span></span> = 3,75 Ом.</p><p>3) При подключении перемычки с R = 0 происходит короткое замыкание: общее сопротивление падает до 0 Ом, напряжение на резисторах и ток через них становятся равны нулю.</p>",
+        answer: "5 Ом; уменьшится до 3,75 Ом; при перемычке 0 Ом (короткое замыкание)"
+      }
+    ],
     relatedTerms: [44, 45, 49, 52, 53],
     aliases: ["параллельное соединение", "вывод параллельного", "проводимость", "короткое замыкание"]
   }

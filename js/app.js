@@ -202,6 +202,35 @@
       `;
     }).join("");
 
+    const tasksHtml = (activeTicket.tasks || []).length ? `
+      <section class="content-card">
+        <div class="card-header-bar">
+          <h3 class="card-title">Задачи к билету</h3>
+        </div>
+        <div class="tasks-list">
+          ${activeTicket.tasks.map((task, idx) => `
+            <article class="task-item">
+              <div class="task-head">
+                <span class="task-num mono tabular">${pad2(idx + 1)}</span>
+                <h4 class="task-title">${esc(task.title)}</h4>
+              </div>
+              <div class="task-prompt">${task.promptHtml}</div>
+              <details class="task-solution">
+                <summary class="task-solution-toggle">
+                  <span>Решение и ответ</span>
+                  <span class="task-chevron mono" aria-hidden="true"></span>
+                </summary>
+                <div class="task-solution-body">
+                  ${task.solutionHtml}
+                  <div class="task-answer"><strong>Ответ:</strong> ${esc(task.answer)}</div>
+                </div>
+              </details>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+    ` : "";
+
     return `
       <button class="btn mobile-ticket-toggle" id="toggle-mobile-sidebar">
         ${ICONS.list}
@@ -237,6 +266,7 @@
 
           ${blocksHtml}
           ${diagramsHtml}
+          ${tasksHtml}
 
           <section class="content-card">
             <div class="card-header-bar">

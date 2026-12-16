@@ -758,6 +758,117 @@ html[data-theme="dark"] .diagram-modal-frame svg { filter: invert(0.92) hue-rota
   margin-bottom: 12px;
 }
 
+/* Practice Tasks */
+.tasks-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-item {
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  padding: 14px 16px;
+  overflow-wrap: break-word;
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.task-num {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.task-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.task-prompt {
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.task-prompt p {
+  margin: 0 0 10px 0;
+}
+
+.task-solution {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+
+.task-solution-toggle {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.task-solution-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.task-solution[open] .task-solution-toggle {
+  background: var(--ink);
+  color: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.task-chevron::after {
+  content: "+";
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.task-solution[open] .task-chevron::after {
+  content: "−";
+}
+
+.task-solution-body {
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: auto;
+  overflow-wrap: break-word;
+}
+
+.task-solution-body p {
+  margin: 0 0 8px 0;
+}
+
+.task-solution-body p:last-child {
+  margin-bottom: 0;
+}
+
+.task-answer {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  font-size: 13.5px;
+}
+
 @media (max-width: 960px) {
   .topbar {
     flex-wrap: wrap;
@@ -939,6 +1050,13 @@ html[data-theme="dark"] .diagram-modal-frame svg { filter: invert(0.92) hue-rota
     min-width: 40px;
     min-height: 40px;
     padding: 0;
+  }
+  .task-item {
+    padding: 12px;
+  }
+  .task-solution-toggle {
+    min-height: 44px;
+    padding: 6px 10px;
   }
 }
 
